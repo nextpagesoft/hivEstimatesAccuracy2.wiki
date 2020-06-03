@@ -1,5 +1,7 @@
 # Install
 
+Version 4.x of R are supported only.
+
 ```r
 install.packages(
   'hivEstimatesAccuracy2', 
