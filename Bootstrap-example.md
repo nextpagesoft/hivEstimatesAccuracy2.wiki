@@ -42,6 +42,8 @@ appMgr$ComputeHIVBootstrapStatistics()
 ```
 
 # Results
+
+## Beta
 ```r
 > appMgr$HIVBootstrapStatistics$Beta
 $Beta1
@@ -59,7 +61,48 @@ $Beta3
 $Beta4
      2.5%       50%     97.5%      Mean 
 0.1062911 0.1296373 0.1663905 0.1334033 
+```
 
+## Theta
+
+```r
+> appMgr$HIVBootstrapStatistics$Theta
+$Theta1
+ 2.5%   50% 97.5%  Mean 
+    0     0     0     0 
+
+$Theta2
+      2.5%        50%      97.5%       Mean 
+  15.64139  812.98228 1778.34502  722.56003 
+
+$Theta3
+     2.5%       50%     97.5%      Mean 
+ 963.5728 1306.4078 2291.4940 1384.6834 
+
+$Theta4
+     2.5%       50%     97.5%      Mean 
+-734.6230 -510.7833 -445.4302 -536.2933 
+
+$Theta5
+    2.5%      50%    97.5%     Mean 
+778.9435 830.6931 961.2690 846.4308 
+
+$Theta6
+    2.5%      50%    97.5%     Mean 
+159.4192 208.6250 269.1591 214.3332 
+
+$Theta7
+     2.5%       50%     97.5%      Mean 
+ 79.71533 104.32552 134.59786 107.17763 
+
+$Theta8
+ 2.5%   50% 97.5%  Mean 
+    0     0     0     0 
+```
+
+## Main outputs
+
+```r
 > appMgr$HIVBootstrapStatistics$MainOutputs$N_HIV_Obs_M
               2.5%          50%        97.5%         Mean
  [1,] 3.222465e-02    0.3421499    0.7304825    0.3082005
