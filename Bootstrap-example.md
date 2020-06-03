@@ -39,11 +39,35 @@ appMgr$FitHIVModelToBootstrapData()
 # STEP 6 - Calculate statistics for every output column --------------------------------------------
 
 appMgr$ComputeHIVBootstrapStatistics()
+
+# STEP 7 - Explore ---------------------------------------------------------------------------------
+
+# Extract betas and plot scatter plots pair-wise
+betas <- t(sapply(appMgr$GetFlatHIVBootstrapResults('Param'), '[[', 'Beta'))
+colnames(betas) <- sprintf('Beta%d', seq_len(ncol(betas)))
+pairs(betas)
+
+# Extract thetas and plot scatter plots pair-wise
+thetas <- t(sapply(appMgr$GetFlatHIVBootstrapResults('Param'), '[[', 'Theta'))
+colnames(thetas) <- sprintf('Theta%d', seq_len(ncol(thetas)))
+pairs(thetas)
+
+# Check statistics (quantiles, means)
+appMgr$HIVBootstrapStatistics$Beta
+appMgr$HIVBootstrapStatistics$Theta
+appMgr$HIVBootstrapStatistics$MainOutputs$N_HIV_Obs_M
 ```
 
 # Results
 
 ## Beta
+
+### Scatter plots
+
+![](http://nextpagesoft.net/hiv-estimates-accuracy/betas.png)
+
+### Statistics
+
 ```r
 > appMgr$HIVBootstrapStatistics$Beta
 $Beta1
@@ -64,6 +88,12 @@ $Beta4
 ```
 
 ## Theta
+
+### Scatter plots
+
+![](http://nextpagesoft.net/hiv-estimates-accuracy/thetas.png)
+
+### Statistics
 
 ```r
 > appMgr$HIVBootstrapStatistics$Theta
