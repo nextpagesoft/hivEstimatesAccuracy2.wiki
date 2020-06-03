@@ -1,7 +1,10 @@
 # Install
 
 ```r
-install.packages("hivEstimatesAccuracy2", repo = "http://www.nextpagesoft.net/hivEstimatesAccuracy2/repo/")
+install.packages(
+  'hivEstimatesAccuracy2', 
+  repo = 'http://www.nextpagesoft.net/hivEstimatesAccuracy2/repo/'
+)
 ```
 
 # Script
