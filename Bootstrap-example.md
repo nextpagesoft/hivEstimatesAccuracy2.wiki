@@ -1,6 +1,6 @@
 # Install
 
-Version 4.x of R are supported only.
+Versions 4.0.x of R are supported only.
 
 ```r
 install.packages(
