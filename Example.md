@@ -162,7 +162,7 @@ $Beta4
 
 #### Scatter plots
 
-![](http://nextpagesoft.net/hivEstimatesAccuracy/thetas.png)
+![](http://nextpagesoft.net/hivEstimatesAccuracy2/thetas.png)
 
 #### Statistics
 
