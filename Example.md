@@ -135,7 +135,7 @@ appMgr$HIVBootstrapStatistics$MainOutputsStats$N_HIVAIDS_M
 
 #### Scatter plots
 
-![](http://nextpagesoft.net/hivEstimatesAaccuracy2/betas.png)
+![](http://nextpagesoft.net/hivEstimatesAccuracy2/betas.png)
 
 #### Statistics
 
