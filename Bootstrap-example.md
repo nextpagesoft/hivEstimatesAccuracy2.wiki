@@ -9,17 +9,15 @@ install.packages(
 )
 ```
 
-# Script
+This command installs also the latest version of `hivModelling` package. Example of using that package is also shown in this document.
+
+# hivEstimatesAccuracy
+
+## Script
 
 ```r
 library(hivModelling)
 library(hivEstimatesAccuracy2)
-
-# Define count of MI data sets
-M <- 5
-
-# Define count of bootstrap data sets
-B <- 10
 
 # STEP 1 - Load case-based dataset -----------------------------------------------------------------
 
@@ -33,51 +31,48 @@ appMgr$ApplyOriginGrouping('REPCOUNTRY + UNK + OTHER')
 adjustmentSpecs <- GetAdjustmentSpecs(c(
   'Multiple Imputation using Chained Equations - MICE'
 ))
-appMgr$AdjustCaseBasedData(adjustmentSpecs, miCount = M)
+appMgr$AdjustCaseBasedData(miCount = 10, adjustmentSpecs)
 
 # STEP 3 - Fit the model to M pseudo-complete datasets get the estimates ---------------------------
 
 appMgr$FitHIVModelToAdjustedData(settings = list(Verbose = FALSE))
 
-# STEP 4 - Generate B bootstrapped case-based datasets for each pseudo-complete datasets -----------
+# STEP 4 - Fit the model to M x B pseudo-complete bootstrapped datasets get the estimates ----------
 
-appMgr$GenerateBoostrapCaseBasedDataSets(bsCount = B)
+appMgr$FitHIVModelToBootstrapData(bsCount = 10, verbose = FALSE)
 
-# STEP 5 - Fit the model to M x B bootstrapped case-based datasets ---------------------------------
-
-appMgr$FitHIVModelToBootstrapData()
-
-# STEP 6 - Calculate statistics for every output column --------------------------------------------
+# STEP 5 - Calculate statistics for every output column --------------------------------------------
 
 appMgr$ComputeHIVBootstrapStatistics()
 
-# STEP 7 - Explore ---------------------------------------------------------------------------------
+# STEP 6 - Explore ---------------------------------------------------------------------------------
 
-# Extract betas and plot scatter plots pair-wise
-betas <- t(sapply(appMgr$GetFlatHIVBootstrapResults('Param'), '[[', 'Beta'))
-colnames(betas) <- sprintf('Beta%d', seq_len(ncol(betas)))
-pairs(betas)
+# All data sets
+hist(appMgr$HIVBootstrapStatistics$RunTime)
+table(appMgr$HIVBootstrapStatistics$Converged)
 
-# Extract thetas and plot scatter plots pair-wise
-thetas <- t(sapply(appMgr$GetFlatHIVBootstrapResults('Param'), '[[', 'Theta'))
-colnames(thetas) <- sprintf('Theta%d', seq_len(ncol(thetas)))
-pairs(thetas)
-
-# Check statistics (quantiles, means)
+# Successful fits only data sets
 appMgr$HIVBootstrapStatistics$Beta
+pairs(appMgr$HIVBootstrapStatistics$Beta)
+appMgr$HIVBootstrapStatistics$BetaStats
+
 appMgr$HIVBootstrapStatistics$Theta
-appMgr$HIVBootstrapStatistics$MainOutputs$N_HIV_Obs_M
+pairs(appMgr$HIVBootstrapStatistics$Theta)
+appMgr$HIVBootstrapStatistics$ThetaStats
+
+appMgr$HIVBootstrapStatistics$MainOutputsStats$N_HIV_Obs_M
+appMgr$HIVBootstrapStatistics$MainOutputsStats$N_HIVAIDS_M
 ```
 
-# Results
+## Results
 
-## Beta
+### Beta
 
-### Scatter plots
+#### Scatter plots
 
 ![](http://nextpagesoft.net/hiv-estimates-accuracy/betas.png)
 
-### Statistics
+#### Statistics
 
 ```r
 > appMgr$HIVBootstrapStatistics$Beta
@@ -98,13 +93,13 @@ $Beta4
 0.0872447 0.1573915 0.1947680 0.1467738 
 ```
 
-## Theta
+### Theta
 
-### Scatter plots
+#### Scatter plots
 
 ![](http://nextpagesoft.net/hiv-estimates-accuracy/thetas.png)
 
-### Statistics
+#### Statistics
 
 ```r
 > appMgr$HIVBootstrapStatistics$Theta
@@ -141,7 +136,7 @@ $Theta8
 0.00000000 0.00000000 0.00000000 0.05697691
 ```
 
-## Main outputs
+### Main outputs
 
 ```r
 > appMgr$HIVBootstrapStatistics$MainOutputs$N_HIV_Obs_M
