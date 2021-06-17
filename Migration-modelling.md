@@ -30,8 +30,7 @@ i End time: 2021-06-17 20:52:49
 
 # HIV Platform tool
 
-The migration module is implemented in the HIV Platform tool with web-based user interface. Open the tool and go to tab "Migration".
-Url: [https://shinyapps.ecdc.europa.eu/shiny/hivPlatform-migrant/](https://shinyapps.ecdc.europa.eu/shiny/hivPlatform-migrant/)
+The migration module is implemented in the HIV Platform tool with web-based user interface. Open the tool and go to tab "Migration" (url: [https://shinyapps.ecdc.europa.eu/shiny/hivPlatform-migrant/](https://shinyapps.ecdc.europa.eu/shiny/hivPlatform-migrant/)).
 
 # Details
 This section describes variables appearing in the script.
