@@ -10,13 +10,21 @@ This is a script snippet implementing all the steps:
 params <- GetMigrantParams()
 
 # Load data from file
-inputData <- ReadDataFile([case-based data file after attribute mapping])
+> inputData <- ReadDataFile([case-based data file after attribute mapping])
 # or get it from the application manager
-inputData <- appMgr$CaseMgr$Data
+> inputData <- appMgr$CaseMgr$Data
 
-migrantData <- PrepareMigrantData(inputData)
+> migrantData <- PrepareMigrantData(inputData)
 
-result <- PredictInf(migrantData, params)
+> result <- PredictInf(migrantData, params)
+
+-- Processing AIDS data ------------------------------------------------------------------------------------------------------------------------------i Start time: 2021-06-17 20:52:06
+v  100.00% (1/1) - 11ms
+i End time: 2021-06-17 20:52:06
+
+-- Processing CD4VL data -----------------------------------------------------------------------------------------------------------------------------i Start time: 2021-06-17 20:52:06
+v  100.00% (30/30) - 4.2s
+i End time: 2021-06-17 20:52:11
 ```
 
 # Details
