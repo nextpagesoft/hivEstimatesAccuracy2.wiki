@@ -1,9 +1,9 @@
 # Introduction
 
 Migration modelling is implemented in a form of 3 functions:
-1. GetMigrantParams - returns all parameters for migrant modelling in a form of a list. No input arguments needed. All parameters are embedded in the package.
-2. PrepareMigrantData - takes case-based data as input and returns a list of two data tables, AIDS and CD4VL. Supports input data before and after adjustments.
-3. PredictInf - takes parameters returned by GetMigrantParams and case-based data prepared by PrepareMigrantData as an input. Determines probability of migration per key Imputation, RecordId.
+1. [GetMigrantParams](https://github.com/nextpagesoft/hivEstimatesAccuracy2/blob/migrant/Server/R/GetMigrantParams.R) - returns all parameters for migrant modelling in a form of a list. No input arguments needed. All parameters are embedded in the package.
+2. [PrepareMigrantData](https://github.com/nextpagesoft/hivEstimatesAccuracy2/blob/migrant/Server/R/PrepareMigrantData%20.R) - takes case-based data as input and returns a list of two data tables, AIDS and CD4VL. Supports input data before and after adjustments.
+3. [PredictInf](https://github.com/nextpagesoft/hivEstimatesAccuracy2/blob/migrant/Server/R/PredictInf.R) - takes parameters returned by GetMigrantParams and case-based data prepared by PrepareMigrantData as an input. Determines probability of migration per key Imputation, RecordId.
 
 This is a script snippet implementing all the steps:
 ```r
