@@ -245,7 +245,6 @@ $AIDS
 ## result
 
 Is a data table with three columns: Imputation, RecordId, ProbPre. The first two columns allow uniquely identify a record in input data. The last contains probability of migration before HIV diagnosis.
-The result is merged with the input data by Imputation and RecordId.
 
 ```r
 > head(result, 3)
@@ -253,6 +252,33 @@ The result is merged with the input data by Imputation and RecordId.
 1:          0    15814 0.1663890
 2:          0    12344 0.9421359
 3:          0    22348 0.9793698
+```
+
+The result is merged with the input data by Imputation and RecordId.
+
+```r
+> inputData[result, ProbPre := i.ProbPre, on = .(Imputation, RecordId)]
+> head(inputData, 3)
+   Imputation RecordId ReportingCountry Gender FirstCD4Count LatestCD4Count LatestVLCount AcuteInfection  Art HIVStatus CountryOfBirth
+1:          0     9948               BE      M            NA             NA            NA           <NA> <NA>      <NA>           <NA>
+2:          0     2910               BE      M            NA             NA            NA           <NA> <NA>      <NA>             BE
+3:          0      119               BE      M            NA             NA            NA           <NA> <NA>      <NA>           <NA>
+   CountryOfNationality RegionOfOrigin PlaceOfNotification PlaceOfResidence DateOfNotification DateOfHIVDiagnosis DateOfAIDSDiagnosis
+1:                 <NA>           <NA>                <NA>             <NA>         1997-12-15         1997-12-15                <NA>
+2:                 <NA>     REPCOUNTRY                <NA>             <NA>         1988-01-04         1988-01-04                <NA>
+3:                 <NA>         EUROPE                <NA>             <NA>         1985-07-15         1985-07-15                <NA>
+   DateOfFirstCD4Count DateOfLatestCD4Count DateOfLatestVLCount DateOfDeath DateOfArrival DateOfArt RegionOfBirth RegionOfNationality
+1:                <NA>                 <NA>                <NA>        <NA>          <NA>      <NA>          <NA>                <NA>
+2:                <NA>                 <NA>                <NA>        <NA>          <NA>      <NA>    REPCOUNTRY                <NA>
+3:                <NA>                 <NA>                <NA>        <NA>          <NA>      <NA>          <NA>                <NA>
+   FullRegionOfOrigin     GroupOfOrigin YearOfHIVDiagnosis    AIDS NotificationTime DiagnosisTime MinNotificationTime MaxNotificationTime VarX        
+1:               <NA>              <NA>               1997 AIDS-No         1997.875      1997.875            1985.125            2017.875    0        
+2:         REPCOUNTRY Reporting Country               1988 AIDS-No         1988.125      1988.125            1985.125            2017.875    0        
+3:             EUROPE     Other Country               1985 AIDS-No         1985.625      1985.625            1985.125            2017.875    0        
+   TweakedVarX MaxPossibleDelay TweakedMaxPossibleDelay Age SqCD4 Transmission GroupedRegionOfOrigin   ProbPre
+1:        0.01               80                      80  37    NA         <NA>                  <NA> 0.5349823
+2:        0.01              119                     119  31    NA          MSM            REPCOUNTRY 0.1093434
+3:        0.01              129                     129  33    NA         <NA>                EUROPE 0.2863034
 ```
 
 # Testing
