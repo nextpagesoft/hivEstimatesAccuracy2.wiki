@@ -17,7 +17,6 @@ params <- GetMigrantParams()
 > migrantData <- PrepareMigrantData(inputData)
 
 > result <- PredictInf(migrantData, params)
-
 -- Processing AIDS data -----------------------------------------------------------------------------
 i Start time: 2021-06-17 20:52:44
 v  100.00% (1/1) - 12ms        
