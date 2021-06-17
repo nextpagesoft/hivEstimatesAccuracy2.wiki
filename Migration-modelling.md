@@ -7,39 +7,25 @@ Migration modelling is implemented in a form of 3 functions:
 
 This is a script snippet implementing all the steps:
 ```r
-data <- ReadDataFile('D:/VirtualBox_Shared/BE_adjusted.rds')
 params <- GetMigrantParams()
+
+# Load data from file
+data <- ReadDataFile([case-based data file after attribute mapping])
+# or get it from the application manager
+data <- appMgr$CaseMgr$Data
+
 input <- PrepareMigrantData(data)
+
 result <- PredictInf(input, params)
 ```
 
-The variables appearing in the script have the following form:
-data
-```r
-> data[1:3]
-   Imputation RecordId ReportingCountry Gender FirstCD4Count LatestCD4Count LatestVLCount AcuteInfection  Art HIVStatus CountryOfBirth
-1:          0        1               BE      M            NA             NA            NA           <NA> <NA>      <NA>             BE
-2:          0        2               BE      M            NA             NA            NA           <NA> <NA>      <NA>             BE
-3:          0        3               BE      M            NA             NA            NA           <NA> <NA>      <NA>           <NA>
-   CountryOfNationality RegionOfOrigin PlaceOfNotification PlaceOfResidence DateOfNotification DateOfHIVDiagnosis DateOfAIDSDiagnosis 
-1:                 <NA>     REPCOUNTRY                <NA>             <NA>         1985-06-30         1985-06-30          1989-12-15
-2:                 <NA>     REPCOUNTRY                <NA>             <NA>         1985-07-29         1985-07-29          1992-08-14
-3:                 <NA>           <NA>                <NA>             <NA>         1985-12-05         1985-12-05                <NA>
-   DateOfFirstCD4Count DateOfLatestCD4Count DateOfLatestVLCount DateOfDeath DateOfArrival DateOfArt RegionOfBirth RegionOfNationality
-1:                <NA>                 <NA>                <NA>  1990-08-25          <NA>      <NA>    REPCOUNTRY                <NA>
-2:                <NA>                 <NA>                <NA>  1995-06-15          <NA>      <NA>    REPCOUNTRY                <NA>
-3:                <NA>                 <NA>                <NA>        <NA>          <NA>      <NA>          <NA>                <NA>
-   FullRegionOfOrigin     GroupOfOrigin YearOfHIVDiagnosis    AIDS NotificationTime DiagnosisTime MinNotificationTime MaxNotificationTime VarX        
-1:         REPCOUNTRY Reporting Country               1985 AIDS-No         1985.375      1985.375            1985.125            2017.875    0        
-2:         REPCOUNTRY Reporting Country               1985 AIDS-No         1985.625      1985.625            1985.125            2017.875    0        
-3:               <NA>              <NA>               1985 AIDS-No         1985.875      1985.875            1985.125            2017.875    0        
-   TweakedVarX MaxPossibleDelay TweakedMaxPossibleDelay Age SqCD4 Transmission GroupedRegionOfOrigin
-1:        0.01              130                     130  28    NA          MSM            REPCOUNTRY
-2:        0.01              129                     129  40    NA          MSM            REPCOUNTRY
-3:        0.01              128                     128  41    NA         <NA>                  <NA>
-```
+# Details
+This section describes variables appearing in the script.
 
-params:
+## params
+
+It is a list of covariates for the migration models.
+
 ```r
 > params
 $bFE
@@ -175,7 +161,40 @@ $kappa
 [1] 1.86753
 ```
 
-input
+## data
+
+It is case-based data formatted according to the requirements of the HIV Platform tool, ie. after attributes mapping. The primary key in this data is Imputation and RecordId.
+
+```r
+> data[1:3]
+   Imputation RecordId ReportingCountry Gender FirstCD4Count LatestCD4Count LatestVLCount AcuteInfection  Art HIVStatus CountryOfBirth
+1:          0        1               BE      M            NA             NA            NA           <NA> <NA>      <NA>             BE
+2:          0        2               BE      M            NA             NA            NA           <NA> <NA>      <NA>             BE
+3:          0        3               BE      M            NA             NA            NA           <NA> <NA>      <NA>           <NA>
+   CountryOfNationality RegionOfOrigin PlaceOfNotification PlaceOfResidence DateOfNotification DateOfHIVDiagnosis DateOfAIDSDiagnosis 
+1:                 <NA>     REPCOUNTRY                <NA>             <NA>         1985-06-30         1985-06-30          1989-12-15
+2:                 <NA>     REPCOUNTRY                <NA>             <NA>         1985-07-29         1985-07-29          1992-08-14
+3:                 <NA>           <NA>                <NA>             <NA>         1985-12-05         1985-12-05                <NA>
+   DateOfFirstCD4Count DateOfLatestCD4Count DateOfLatestVLCount DateOfDeath DateOfArrival DateOfArt RegionOfBirth RegionOfNationality
+1:                <NA>                 <NA>                <NA>  1990-08-25          <NA>      <NA>    REPCOUNTRY                <NA>
+2:                <NA>                 <NA>                <NA>  1995-06-15          <NA>      <NA>    REPCOUNTRY                <NA>
+3:                <NA>                 <NA>                <NA>        <NA>          <NA>      <NA>          <NA>                <NA>
+   FullRegionOfOrigin     GroupOfOrigin YearOfHIVDiagnosis    AIDS NotificationTime DiagnosisTime MinNotificationTime MaxNotificationTime VarX        
+1:         REPCOUNTRY Reporting Country               1985 AIDS-No         1985.375      1985.375            1985.125            2017.875    0        
+2:         REPCOUNTRY Reporting Country               1985 AIDS-No         1985.625      1985.625            1985.125            2017.875    0        
+3:               <NA>              <NA>               1985 AIDS-No         1985.875      1985.875            1985.125            2017.875    0        
+   TweakedVarX MaxPossibleDelay TweakedMaxPossibleDelay Age SqCD4 Transmission GroupedRegionOfOrigin
+1:        0.01              130                     130  28    NA          MSM            REPCOUNTRY
+2:        0.01              129                     129  40    NA          MSM            REPCOUNTRY
+3:        0.01              128                     128  41    NA         <NA>                  <NA>
+```
+
+## input
+
+A list of two data tables, one for cases having enough information to model migration with CD4/VL models, and one for case-based data where modelling is based on AIDS data. The primary key is UniqueId. However, a combination of Imputation, RecordId, Ord is also unique. 
+
+Only details used in the models are kept in these tables to carry as little data as possible.
+
 ```r
 > input
 $CD4VL
