@@ -249,3 +249,10 @@ The result is merged with the input data by Imputation and RecordId.
 2:          0    12344 0.9421359
 3:          0    22348 0.9793698
 ```
+
+# Testing
+
+The same data has been modelled in an original code delivered by Nikos Pantazis and the code implemented in the HIV Platform tool:
+```r
+
+```
