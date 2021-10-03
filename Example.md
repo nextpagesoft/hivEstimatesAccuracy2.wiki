@@ -1,7 +1,13 @@
+# Initialization
+
+Allow discovering pandoc
+
 ```r
 Sys.setenv(RSTUDIO_PANDOC = 'c:/SoftDevel/pandoc')
+```
 
-## A. Case-based data only =========================================================================
+# Case-based data only
+```r
 appMgr <- hivPlatform::AppManager$new()
 
 # STEP 1 - Load data -------------------------------------------------------------------------------
@@ -109,9 +115,11 @@ data.table::setcolorder(
 
 # Bootstrap stats
 data <- data.table::rbindlist(appMgr$HIVModelMgr$BootstrapFitStats$MainOutputsStats)
+```
 
+# Aggregated data only
 
-## B. Aggregated data only =========================================================================
+```r
 appMgr <- hivPlatform::AppManager$new()
 
 # STEP 1 - Load data -------------------------------------------------------------------------------
@@ -178,9 +186,10 @@ data.table::setcolorder(
 
 # Bootstrap stats
 data <- data.table::rbindlist(appMgr$HIVModelMgr$BootstrapFitStats$MainOutputsStats)
+```
 
-
-## C. Combined case-based and aggregated data only =================================================
+# Combined case-based and aggregated data
+```r
 appMgr <- hivPlatform::AppManager$new()
 
 # STEP 1 - Load data -------------------------------------------------------------------------------
