@@ -284,87 +284,74 @@ The result is merged with the input data by Imputation and RecordId.
 
 The same data has been modelled in an original code delivered by Nikos Pantazis and the code implemented in the HIV Platform tool:
 ```r
-> # Migration
-  params <- GetMigrantParams()
-> # Reconciliations
-  reconAIDS <- data.table::setDT(haven::read_dta('D:/VirtualBox_Shared/Migrant_test/baseAIDS.dta'))  
-  reconCD4VL <- data.table::setDT(haven::read_dta('D:/VirtualBox_Shared/Migrant_test/baseCD4VL.dta') 
-  )
-> baseAIDS <- reconAIDS[, 1:18]
-> isLabelled <- sapply(baseAIDS, haven::is.labelled)
-> colNames <- names(isLabelled[isLabelled])
-> baseAIDS[, (colNames) := lapply(.SD, haven::as_factor), .SDcols = colNames]
-  setnames(
-    baseAIDS,
-    c(
-      'RecordId', 'Gender', 'Mode', 'Age', 'GroupedRegion', 'Calendar', 'Art', 'DateOfArt',
-      'DateOfHIVDiagnosis', 'DateOfAIDSDiagnosis', 'DateOfArrival', 'DateOfBirth', 'AtRiskDate',     
-      'U', 'Mig', 'KnownPrePost', 'UniqueId', 'DTime'
-    )
-  )
-  currentLevels <- levels(baseAIDS$Gender)
-  newLevels <- c('M', 'F')
-  levels(baseAIDS$Gender) <- newLevels[match(currentLevels, c('Male', 'Female'))]
-  baseAIDS[, Ord := rowid(RecordId)]
-  baseAIDS[, Imputation := 0L]
-  baseAIDS[, RecordId := as.character(RecordId)]
-  baseCD4VL <- reconCD4VL[, 1:27]
-  isLabelled <- sapply(baseCD4VL, haven::is.labelled)
-  colNames <- names(isLabelled[isLabelled])
-  baseCD4VL[, (colNames) := lapply(.SD, haven::as_factor), .SDcols = colNames]
+params <- GetMigrantParams()
 
-> setnames(
-    baseCD4VL,
-    c(
-      'RecordId', 'DateOfExam', 'YVar', 'Indi', 'Gender', 'Mode', 'Age', 'GroupedRegion',
-      'Calendar', 'Art', 'DateOfArt', 'DateOfHIVDiagnosis', 'DateOfAIDSDiagnosis', 'DateOfArrival',        
-      'DateOfBirth', 'AtRiskDate', 'U', 'Mig', 'KnownPrePost', 'DTime', 'UniqueId', 'Consc', 'Consr'       
-  ,
-      'CobsTime', 'RobsTime', 'RLogObsTime2', 'Only'
-    )
-  )
+# Recon data set
+reconAIDS <- data.table::setDT(haven::read_dta('D:/VirtualBox_Shared/Migrant_test/baseAIDS.dta'))
+reconCD4VL <- data.table::setDT(haven::read_dta('D:/VirtualBox_Shared/Migrant_test/baseCD4VL.dta'))
 
-> currentLevels <- levels(baseCD4VL$Gender)
-> newLevels <- c('M', 'F')
-> levels(baseCD4VL$Gender) <- newLevels[match(currentLevels, c('Male', 'Female'))]
-> baseCD4VL[, Ord := rowid(RecordId)]
-> baseCD4VL[, Imputation := 0L]
-> baseCD4VL[, RecordId := as.character(RecordId)]
-> input <- list(
+# Create inputs for testing
+baseAIDS <- reconAIDS[, 1:18]
+isLabelled <- sapply(baseAIDS, haven::is.labelled)
+colNames <- names(isLabelled[isLabelled])
+baseAIDS[, (colNames) := lapply(.SD, haven::as_factor), .SDcols = colNames]
+setnames(
+  baseAIDS,
+  c(
+    'RecordId', 'Gender', 'Transmission', 'Age', 'MigrantRegionOfOrigin', 'Calendar', 'Art',
+    'DateOfArt', 'DateOfHIVDiagnosis', 'DateOfAIDSDiagnosis', 'DateOfArrival', 'DateOfBirth',
+    'AtRiskDate', 'U', 'Mig', 'KnownPrePost', 'UniqueId', 'DTime'
+  )
+)
+currentLevels <- levels(baseAIDS$Gender)
+newLevels <- c('M', 'F')
+levels(baseAIDS$Gender) <- newLevels[match(currentLevels, c('Male', 'Female'))]
+baseAIDS[, Ord := rowid(UniqueId)]
+
+baseCD4VL <- reconCD4VL[, 1:27]
+isLabelled <- sapply(baseCD4VL, haven::is.labelled)
+colNames <- names(isLabelled[isLabelled])
+baseCD4VL[, (colNames) := lapply(.SD, haven::as_factor), .SDcols = colNames]
+setnames(
+  baseCD4VL,
+  c(
+    'RecordId', 'DateOfExam', 'YVar', 'Indi', 'Gender', 'Transmission', 'Age',
+    'MigrantRegionOfOrigin', 'Calendar', 'Art', 'DateOfArt', 'DateOfHIVDiagnosis',
+    'DateOfAIDSDiagnosis', 'DateOfArrival', 'DateOfBirth', 'AtRiskDate', 'U', 'Mig', 'KnownPrePost',
+    'DTime', 'UniqueId', 'Consc', 'Consr', 'CobsTime', 'RobsTime', 'RLogObsTime2', 'Only'
+  )
+)
+currentLevels <- levels(baseCD4VL$Gender)
+newLevels <- c('M', 'F')
+levels(baseCD4VL$Gender) <- newLevels[match(currentLevels, c('Male', 'Female'))]
+baseCD4VL[, Ord := rowid(UniqueId)]
+baseCD4VL[, UniqueId := UniqueId + max(baseAIDS$UniqueId)]
+input <- list(
+  Data = list(
     AIDS = baseAIDS,
     CD4VL = baseCD4VL
   )
-> test <- PredictInf(input, params)
+)
 
--- Processing AIDS data -----------------------------------------------------------------------------
-i Start time: 2021-06-17 20:57:05
-v  100.00% (188/188) - 378ms
-i End time: 2021-06-17 20:57:05
+# Create test dataset
+test <- PredictInf(input, params = GetMigrantParams())
 
--- Processing CD4VL data ----------------------------------------------------------------------------
-i Start time: 2021-06-17 20:57:05
-v   12.16% ( 500/4113) - 3m 17.6s
-v   24.31% (1000/4113) - 6m 41.8s
-v   36.47% (1500/4113) - 9m 56.1s
-v   48.63% (2000/4113) - 13m 28s
-v   60.78% (2500/4113) - 16m 37.1s
-v   72.94% (3000/4113) - 19m 54.9s
-v   85.10% (3500/4113) - 23m 11.4s
-v   97.25% (4000/4113) - 26m 34.2s
-v  100.00% (4113/4113) - 27m 20.9s
-i End time: 2021-06-17 21:24:26
-> recon <- rbind(
-    unique(reconAIDS[, .(Imputation = 0L, RecordId = as.character(PATIENT), ProbPre)]),
-    unique(reconCD4VL[, .(Imputation = 0L, RecordId = as.character(PATIENT), ProbPre)])
-  )
-> compare <- merge(
-    recon,
-    test,
-    by = c('Imputation', 'RecordId'),
-    suffix = c('.Recon', '.Test'),
-    all = TRUE
-  )
-> compare[, Diff := ProbPre.Recon - ProbPre.Test]
-> compare[abs(Diff) > 1e-7]
-Empty data.table (0 rows and 5 cols): Imputation,RecordId,ProbPre.Recon,ProbPre.Test,Diff
+# Reconcile
+recon <- rbind(
+  unique(reconAIDS[, .(UniqueId = id, ProbPre)]),
+  unique(reconCD4VL[, .(UniqueId = id + max(reconAIDS$id), ProbPre)])
+)
+
+compare <- merge(
+  recon,
+  test,
+  by = c('UniqueId'),
+  suffix = c('.Recon', '.Test'),
+  all = TRUE
+)
+compare[, Diff := ProbPre.Recon - ProbPre.Test]
+
+# Show differences
+compare[abs(Diff) > 1e-3]
+compare[is.na(ProbPre.Test)]
 ```
