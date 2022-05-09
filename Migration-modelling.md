@@ -7,25 +7,19 @@ Migration modelling is implemented in a form of 3 functions:
 
 This is a script snippet implementing all the steps:
 ```r
-params <- GetMigrantParams()
+── Processing AIDS data ─────────────────────────────────────────────────────────────────────────
+ℹ Start time: 2022-05-09 12:33:08
+✔  100.00% (188/188) - [632ms]
+ℹ End time: 2022-05-09 12:33:09
 
-# Load data from file
-> inputData <- ReadDataFile([case-based data file after attribute mapping])
-# or get it from the application manager
-> inputData <- appMgr$CaseMgr$Data
-
-> migrantData <- PrepareMigrantData(inputData)
-
-> result <- PredictInf(migrantData, params)
--- Processing AIDS data -----------------------------------------------------------------------------
-i Start time: 2021-06-17 20:52:44
-v  100.00% (1/1) - 12ms        
-i End time: 2021-06-17 20:52:44
-
--- Processing CD4VL data ----------------------------------------------------------------------------
-i Start time: 2021-06-17 20:52:44
-v  100.00% (30/30) - 4s
-i End time: 2021-06-17 20:52:49
+── Processing CD4VL data ────────────────────────────────────────────────────────────────────────
+ℹ Start time: 2022-05-09 12:33:09
+✔   24.31% (1000/4113) - [24.8s]
+✔   48.63% (2000/4113) - [50.9s]
+✔   72.94% (3000/4113) - [1m 15.1s]
+✔   97.25% (4000/4113) - [1m 39.9s]
+✔  100.00% (4113/4113) - [1m 42.8s]
+ℹ End time: 2022-05-09 12:34:52
 ```
 
 # HIV Platform tool
