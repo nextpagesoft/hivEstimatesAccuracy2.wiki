@@ -175,110 +175,125 @@ $kappa
 [1] 1.86753
 ```
 
-## inputData
+## data
 
-It is case-based data formatted according to the requirements of the HIV Platform tool, ie. after attributes mapping. The primary key in this data is Imputation and RecordId.
+It is case-based data formatted according to the requirements of the HIV Platform tool, ie. after attributes mapping. The primary key in this data is UniqueId or Imputation and RecordId.
 
 ```r
-> head(inputData, 3)
-   Imputation RecordId ReportingCountry Gender FirstCD4Count LatestCD4Count LatestVLCount AcuteInfection  Art HIVStatus CountryOfBirth
-1:          0     9948               BE      M            NA             NA            NA           <NA> <NA>      <NA>           <NA>
-2:          0     2910               BE      M            NA             NA            NA           <NA> <NA>      <NA>             BE
-3:          0      119               BE      M            NA             NA            NA           <NA> <NA>      <NA>           <NA>
-   CountryOfNationality RegionOfOrigin PlaceOfNotification PlaceOfResidence DateOfNotification DateOfHIVDiagnosis DateOfAIDSDiagnosis
-1:                 <NA>           <NA>                <NA>             <NA>         1997-12-15         1997-12-15                <NA>
-2:                 <NA>     REPCOUNTRY                <NA>             <NA>         1988-01-04         1988-01-04                <NA>
-3:                 <NA>         EUROPE                <NA>             <NA>         1985-07-15         1985-07-15                <NA>
-   DateOfFirstCD4Count DateOfLatestCD4Count DateOfLatestVLCount DateOfDeath DateOfArrival DateOfArt RegionOfBirth RegionOfNationality
-1:                <NA>                 <NA>                <NA>        <NA>          <NA>      <NA>          <NA>                <NA>
-2:                <NA>                 <NA>                <NA>        <NA>          <NA>      <NA>    REPCOUNTRY                <NA>
-3:                <NA>                 <NA>                <NA>        <NA>          <NA>      <NA>          <NA>                <NA>
-   FullRegionOfOrigin     GroupOfOrigin YearOfHIVDiagnosis    AIDS NotificationTime DiagnosisTime MinNotificationTime MaxNotificationTime VarX        
-1:               <NA>              <NA>               1997 AIDS-No         1997.875      1997.875            1985.125            2017.875    0        
-2:         REPCOUNTRY Reporting Country               1988 AIDS-No         1988.125      1988.125            1985.125            2017.875    0        
-3:             EUROPE     Other Country               1985 AIDS-No         1985.625      1985.625            1985.125            2017.875    0        
-   TweakedVarX MaxPossibleDelay TweakedMaxPossibleDelay Age SqCD4 Transmission GroupedRegionOfOrigin
-1:        0.01               80                      80  37    NA         <NA>                  <NA>
-2:        0.01              119                     119  31    NA          MSM            REPCOUNTRY
-3:        0.01              129                     129  33    NA         <NA>                EUROPE
+> head(data, 3)
+   Imputation RecordId UniqueId FinalData ReportingCountry Gender FirstCD4Count LatestCD4Count LatestVLCount AcuteInfection  Art HIVStatus   
+1:          0    17958        1     FALSE               BE      M            NA             NA            NA           <NA> <NA>      <NA>   
+2:          0     3554        2     FALSE               BE      F            NA             NA            NA           <NA> <NA>      <NA>   
+3:          0    18945        3     FALSE               BE      M            NA             NA            NA           <NA> <NA>      <NA>
+   CountryOfBirth CountryOfNationality RegionOfOrigin DateOfNotification DateOfHIVDiagnosis DateOfAIDSDiagnosis DateOfFirstCD4Count
+1:             BE                 <NA>     REPCOUNTRY         2006-02-23         2006-02-23          2011-04-24          2006-02-23
+2:           <NA>                 <NA>         SUBAFR         1989-06-30         1989-06-30          1991-01-07          1989-06-30
+3:           <NA>                 <NA>           <NA>         2007-04-12         2007-04-12          2006-04-15          2007-04-12
+   DateOfLatestCD4Count DateOfLatestVLCount DateOfDeath DateOfArrival DateOfArt PlaceOfNotification PlaceOfResidence RegionOfBirth
+1:                 <NA>                <NA>        <NA>          <NA>      <NA>                <NA>             <NA>    REPCOUNTRY
+2:                 <NA>                <NA>        <NA>    1989-07-02      <NA>                <NA>             <NA>          <NA>
+3:                 <NA>                <NA>        <NA>          <NA>      <NA>                <NA>             <NA>          <NA>
+   RegionOfNationality FullRegionOfOrigin YearOfHIVDiagnosis     AIDS NotificationTime DiagnosisTime MinNotificationTime
+1:                <NA>         REPCOUNTRY               2006  AIDS-No         2006.125      2006.125            1985.125
+2:                <NA>             SUBAFR               1989  AIDS-No         1989.375      1989.375            1985.125
+3:                <NA>               <NA>               2007 AIDS-Yes         2007.375      2007.375            1985.125
+   MaxNotificationTime VarX TweakedVarX MaxPossibleDelay TweakedMaxPossibleDelay Weight CD4Category HIVToAIDSDaysCount
+1:            2017.875    0        0.01               47                      47      1  HIV_CD4_NA               1886
+2:            2017.875    0        0.01              114                     114      1  HIV_CD4_NA                556
+3:            2017.875    0        0.01               42                      42      1  HIV_CD4_NA               -362
+   HIVToFirstCD4DaysCount YearOfAIDSDiagnosis YearOfDeath Age SqCD4 Transmission GroupedRegionOfOrigin MigrantRegionOfOrigin
+1:                      0                2011          NA  36    NA          MSM            REPCOUNTRY            REPCOUNTRY
+2:                      0                1991          NA  23    NA       HETERO    SUB-SAHARAN AFRICA                AFRICA
+3:                      0                2006          NA  36    NA         <NA>                  <NA>                  <NA>
 ```
 
-## migrantData
+## input
 
-A list of two data tables, one for cases having enough information to model migration with CD4/VL models, and one for case-based data where modelling is based on AIDS data. The primary key is UniqueId. However, a combination of Imputation, RecordId, Ord is also unique. 
+A list with "Data" (three data tables: copy of data, and one for cases having enough information to model migration with CD4/VL models, and one for case-based data where modelling is based on AIDS data) and "Stats" (detailed statistics of data). The primary key in "Data" is UniqueId. However, a combination of Imputation, RecordId, Ord is also unique. 
 
 Only details used in the models are kept in these tables to carry as little data as possible.
 
 ```r
-> migrantData
+> lapply(input$Data, head, 3)
+$Input
+   UniqueId DateOfArrival                                                                    Excluded KnownPrePost
+1:      501          <NA> Not considered a migrant, because region of origin is the reporting country         <NA>
+2:      502    1989-07-02                                                                        <NA>          Pre
+3:      503    2006-05-01                                                                        <NA>      Unknown
+
 $CD4VL
-    UniqueId Indi DateOfExam      YVar Imputation RecordId Gender Transmission Age DateOfArrival FullRegionOfOrigin DateOfHIVDiagnosis
- 1:        1  CD4 2016-03-09 13.856406          0    29465      M          MSM  33    2014-07-02             SUBAFR         2016-03-09
- 2:        2  CD4 2011-03-16 20.928450          0    24003      M          MSM  38    2011-07-02             EUROPE         2011-03-16
- 3:        3  CD4 2016-08-09 26.720778          0    29477      M          MSM  30    2012-07-02             SUBAFR         2016-08-09
-    UniqueId Indi DateOfExam      YVar Imputation RecordId Gender Transmission Age DateOfArrival FullRegionOfOrigin DateOfHIVDiagnosis
-    AcuteInfection FirstCD4Count LatestCD4Count DateOfFirstCD4Count DateOfLatestCD4Count LatestVLCount DateOfLatestVLCount DateOfArt
- 1:           <NA>           192             NA          2016-03-09                 <NA>            NA                <NA>      <NA>
- 2:           <NA>           438             NA          2011-03-16                 <NA>            NA                <NA>      <NA>
- 3:           <NA>           714             NA          2016-08-09                 <NA>            NA                <NA>      <NA>
-    AcuteInfection FirstCD4Count LatestCD4Count DateOfFirstCD4Count DateOfLatestCD4Count LatestVLCount DateOfLatestVLCount DateOfArt
-    DateOfAIDSDiagnosis AtRiskDate         U Ord Mode GroupedRegion  Calendar         Mig KnownPrePost DTime Consc Consr     Only CobsTime RobsTime   
- 1:                <NA> 1993-03-09 23.000000   1  MSM        Africa 36.186174  1.68651608      Unknown     0     1     0 CD4 only        0        0   
- 2:                <NA> 1983-03-16 28.000000   1  MSM        Europe 31.203285 -0.29568789          Pre     0     1     0 CD4 only        0        0   
- 3:                <NA> 1996-08-09 20.000000   1  MSM        Africa 36.605065  4.10403833      Unknown     0     1     0 CD4 only        0        0   
-    DateOfAIDSDiagnosis AtRiskDate         U Ord Mode GroupedRegion  Calendar         Mig KnownPrePost DTime Consc Consr     Only CobsTime RobsTime   
-    RLogObsTime2
- 1:            0
- 2:            0
- 3:            0
-    RLogObsTime2
+   UniqueId Indi DateOfExam     YVar Imputation RecordId Gender Transmission Age DateOfArrival HIVStatus MigrantRegionOfOrigin
+1:      502  CD4 1989-06-30  6.63325          1     3554      F       HETERO  23    1989-07-02       UNK                AFRICA
+2:      504  CD4 2011-12-02 23.60085          1    23920      M          MSM  30    2011-06-13       UNK  EUROPE-NORTH AMERICA
+3:      507  CD4 1989-01-23 23.06513          1     3616      M          MSM  26    1969-04-12       UNK  EUROPE-NORTH AMERICA
+   DateOfHIVDiagnosis AcuteInfection FirstCD4Count LatestCD4Count DateOfFirstCD4Count DateOfLatestCD4Count LatestVLCount
+1:         1989-06-30            UNK            44             NA          1989-06-30                 <NA>            NA
+2:         2011-12-02            UNK           557             NA          2011-12-02                 <NA>            NA
+3:         1989-01-23            UNK           532             NA          1989-01-23                 <NA>            NA
+   DateOfLatestVLCount DateOfArt DateOfAIDSDiagnosis YearOfHIVDiagnosis DateOfBirth AtRiskDate         U Excluded YearsToArrival
+1:                <NA>      <NA>          1991-01-07               1989  1966-06-30 1980-01-01  9.494867     <NA>       23.00548
+2:                <NA>      <NA>                <NA>               2011  1981-12-01 1991-12-02 20.000000     <NA>             NA
+3:                <NA>      <NA>                <NA>               1989  1963-01-23 1980-01-01  9.062286     <NA>             NA
+   PropBeforeArrival ImputeData PropBeforeArrivalLogit PropBeforeArrivalImputed  Calendar          Mig KnownPrePost DTime Consc Consr        
+1:          1.000238      FALSE                     NA                       NA  9.494867 -0.005475702          Pre     0     1     0        
+2:                NA       TRUE               4.141844                0.9843551 31.917864  0.469345849      Unknown     0     1     0        
+3:                NA       TRUE              -1.157387                0.2391424  9.062286 19.782296704         Post     0     1     0        
+       Only CobsTime RobsTime RLogObsTime2 Ord
+1: CD4 only        0        0            0   1
+2: CD4 only        0        0            0   1
+3: CD4 only        0        0            0   1
 
 $AIDS
-   Imputation RecordId Gender Transmission Age DateOfArrival FullRegionOfOrigin DateOfHIVDiagnosis AcuteInfection FirstCD4Count LatestCD4Count        
-1:          0    23591      F       HETERO  42    2000-07-02             SUBAFR         2011-09-19           <NA>           111             NA        
-   DateOfFirstCD4Count DateOfLatestCD4Count LatestVLCount DateOfLatestVLCount DateOfArt DateOfAIDSDiagnosis AtRiskDate        U UniqueId Ord Mode     
-1:          2011-09-19                 <NA>            NA                <NA>      <NA>          2002-07-15 1980-01-01 31.71526       16   1  MSW     
-   GroupedRegion Calendar      Mig KnownPrePost DTime
-1:        Africa 31.71526 11.21424      Unknown     0
+   Imputation RecordId UniqueId Gender Transmission Age DateOfArrival HIVStatus MigrantRegionOfOrigin DateOfHIVDiagnosis AcuteInfection
+1:          1    18945      503      M          MSM  36    2006-05-01       UNK                AFRICA         2007-04-12            UNK      
+2:          1      390      608      F       HETERO  25    1978-08-14       UNK                AFRICA         1985-09-17            UNK      
+3:          2      390     1108      F       HETERO  25    1985-02-23       UNK                AFRICA         1985-09-17            UNK      
+   FirstCD4Count LatestCD4Count DateOfFirstCD4Count DateOfLatestCD4Count LatestVLCount DateOfLatestVLCount DateOfArt DateOfAIDSDiagnosis     
+1:            26             NA          2007-04-12                 <NA>            NA                <NA>      <NA>          2006-04-15     
+2:             0             NA          1985-09-17                 <NA>            NA                <NA>      <NA>          1985-04-15     
+3:           165             NA          1985-09-17                 <NA>            NA                <NA>      <NA>          1985-04-15     
+   YearOfHIVDiagnosis DateOfBirth AtRiskDate         U Excluded YearsToArrival PropBeforeArrival ImputeData PropBeforeArrivalLogit
+1:               2007  1971-04-12 1981-04-11 26.000000     <NA>             NA                NA       TRUE              3.6112542
+2:               1985  1960-09-16 1980-01-01  5.711157     <NA>             NA                NA       TRUE              0.9263742
+3:               1985  1960-09-16 1980-01-01  5.711157     <NA>             NA                NA       TRUE              3.7709731
+   PropBeforeArrivalImputed  Calendar       Mig KnownPrePost DTime
+1:                0.9736928 27.277207 0.9470583      Unknown     0
+2:                0.7163391  5.711157 7.0915224         Post     0
+3:                0.9774888  5.711157 0.5627804      Unknown     0
 ```
 
-## result
+## output
 
-Is a data table with three columns: Imputation, RecordId, ProbPre. The first two columns allow uniquely identify a record in input data. The last contains probability of migration before HIV diagnosis.
+Is a data table with columns: UniqueId, ProbPre and sample of SCtoDiag. 
 
 ```r
-> head(result, 3)
-   Imputation RecordId   ProbPre
-1:          0    15814 0.1663890
-2:          0    12344 0.9421359
-3:          0    22348 0.9793698
+> head(output, 3)
+   UniqueId   ProbPre       Mig ModeSCtoDiag SCtoDiag1 SCtoDiag2 SCtoDiag3 SCtoDiag4 SCtoDiag5 SCtoDiag6 SCtoDiag7 SCtoDiag8 SCtoDiag9       
+1:      503 0.9997638 0.1275516     7.188279  1.805597 21.843481  5.003047  7.030094 10.006086 13.387834 22.265579  7.201672  9.263172       
+2:      608 0.0000000 7.4390288           NA  0.000000  0.000000  0.000000  0.000000  0.000000  0.000000  0.000000  0.000000  0.000000
+3:     1108 0.9724137 0.7683646     5.711157  2.606789  2.338686  4.016769  5.194787  5.287827  3.789528  4.104497  3.627540  4.817930
+   SCtoDiag10 SCtoDiag11 SCtoDiag12 SCtoDiag13 SCtoDiag14 SCtoDiag15 SCtoDiag16 SCtoDiag17 SCtoDiag18 SCtoDiag19 SCtoDiag20 SCtoDiag21
+1:   3.707389   5.823371  10.425846   4.156746  24.078661  1.9987171  17.301646   8.166050   7.262712  17.799403   6.978285   15.93507
+2:   0.000000   0.000000   0.000000   0.000000   0.000000  0.0000000   0.000000   0.000000   0.000000   0.000000   0.000000    0.00000
+3:   3.356715   3.742050   1.594585   1.902557   1.870847  0.7093074   4.920762   5.047299   4.238812   2.649953   4.269320    3.44468       
+   SCtoDiag22 SCtoDiag23 SCtoDiag24 SCtoDiag25 SCtoDiag26 SCtoDiag27 SCtoDiag28 SCtoDiag29 SCtoDiag30 SCtoDiag31 SCtoDiag32 SCtoDiag33       
+1:   6.498547   7.786745   3.856856   4.454027  15.931367   5.763156  17.841036  20.856321  18.936603   7.372056  25.687094  18.869753       
+2:   0.000000   0.000000   0.000000   0.000000   0.000000   0.000000   0.000000   0.000000   0.000000   0.000000   0.000000   0.000000
+3:   1.428567   4.489829   3.961182   5.423413   3.354722   5.171499   2.905924   4.138425   2.209331   4.263089   1.771283   4.133201       
+   SCtoDiag34 SCtoDiag35 SCtoDiag36 SCtoDiag37 SCtoDiag38 SCtoDiag39 SCtoDiag40 SCtoDiag41 SCtoDiag42 SCtoDiag43 SCtoDiag44 SCtoDiag45       
+1:   3.785474  16.966624  10.452118   8.922668   11.46175  22.314643   4.540744   7.257248   7.870412   1.406374 21.1247764   5.758607       
+2:   0.000000   0.000000   0.000000   0.000000    0.00000   0.000000   0.000000   0.000000   0.000000   0.000000  0.0000000   0.000000       
+3:   4.928113   3.014707   4.227029   5.584659    5.42676   3.364456   5.222370   3.949678   2.477796   5.418941  0.9121602   5.102636       
+   SCtoDiag46 SCtoDiag47 SCtoDiag48 SCtoDiag49 SCtoDiag50
+1:  16.731103  12.243034  10.471318   1.982863   7.938066
+2:   0.000000   0.000000   0.000000   0.000000   0.000000
+3:   2.373088   4.506592   1.389232   2.448794   1.907688
 ```
 
-The result is merged with the input data by Imputation and RecordId.
+The result is merged with the input data by UniqueId.
 
 ```r
-> inputData[result, ProbPre := i.ProbPre, on = .(Imputation, RecordId)]
-> head(inputData, 3)
-   Imputation RecordId ReportingCountry Gender FirstCD4Count LatestCD4Count LatestVLCount AcuteInfection  Art HIVStatus CountryOfBirth
-1:          0     9948               BE      M            NA             NA            NA           <NA> <NA>      <NA>           <NA>
-2:          0     2910               BE      M            NA             NA            NA           <NA> <NA>      <NA>             BE
-3:          0      119               BE      M            NA             NA            NA           <NA> <NA>      <NA>           <NA>
-   CountryOfNationality RegionOfOrigin PlaceOfNotification PlaceOfResidence DateOfNotification DateOfHIVDiagnosis DateOfAIDSDiagnosis
-1:                 <NA>           <NA>                <NA>             <NA>         1997-12-15         1997-12-15                <NA>
-2:                 <NA>     REPCOUNTRY                <NA>             <NA>         1988-01-04         1988-01-04                <NA>
-3:                 <NA>         EUROPE                <NA>             <NA>         1985-07-15         1985-07-15                <NA>
-   DateOfFirstCD4Count DateOfLatestCD4Count DateOfLatestVLCount DateOfDeath DateOfArrival DateOfArt RegionOfBirth RegionOfNationality
-1:                <NA>                 <NA>                <NA>        <NA>          <NA>      <NA>          <NA>                <NA>
-2:                <NA>                 <NA>                <NA>        <NA>          <NA>      <NA>    REPCOUNTRY                <NA>
-3:                <NA>                 <NA>                <NA>        <NA>          <NA>      <NA>          <NA>                <NA>
-   FullRegionOfOrigin     GroupOfOrigin YearOfHIVDiagnosis    AIDS NotificationTime DiagnosisTime MinNotificationTime MaxNotificationTime VarX        
-1:               <NA>              <NA>               1997 AIDS-No         1997.875      1997.875            1985.125            2017.875    0        
-2:         REPCOUNTRY Reporting Country               1988 AIDS-No         1988.125      1988.125            1985.125            2017.875    0        
-3:             EUROPE     Other Country               1985 AIDS-No         1985.625      1985.625            1985.125            2017.875    0        
-   TweakedVarX MaxPossibleDelay TweakedMaxPossibleDelay Age SqCD4 Transmission GroupedRegionOfOrigin   ProbPre
-1:        0.01               80                      80  37    NA         <NA>                  <NA> 0.5349823
-2:        0.01              119                     119  31    NA          MSM            REPCOUNTRY 0.1093434
-3:        0.01              129                     129  33    NA         <NA>                EUROPE 0.2863034
+data[output, ProbPre := i.ProbPre, on = .(UniqueId)]
 ```
 
 # Testing
