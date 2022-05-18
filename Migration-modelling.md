@@ -301,7 +301,6 @@ data[output, ProbPre := i.ProbPre, on = .(UniqueId)]
 The same data has been modelled in an original code delivered by Nikos Pantazis and the code implemented in the HIV Platform tool:
 ```r
 library(data.table)
-params <- hivPlatform::GetMigrantParams()
 
 # Recon data set
 reconAIDS <- data.table::setDT(haven::read_dta('D:/VirtualBox_Shared/Migrant_test/baseAIDS.dta'))
@@ -351,7 +350,8 @@ input <- list(
 )
 
 # Create test dataset
-test <- hivPlatform::PredictInf(input, params = GetMigrantParams())
+params <- hivPlatform::GetMigrantParams()
+test <- hivPlatform::PredictInf(input, params)
 
 # Reconcile
 recon <- rbind(
